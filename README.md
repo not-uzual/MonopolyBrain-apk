@@ -1,50 +1,55 @@
-# Welcome to your Expo app 👋
+# Monopoly Brain
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Monopoly Brain is a React Native app built with Expo Router for tracking Monopoly game money, player balances, transfers, and payment-based top-ups.
 
-## Get started
+# Website View
+- GitHub: https://github.com/not-uzual/Monopoly-Brain
+- Deployed Link: https://monopoly-brain.vercel.app/
 
-1. Install dependencies
+## What it does
 
-   ```bash
-   npm install
-   ```
+- Create and manage a Monopoly game room
+- Track player balances during gameplay
+- Handle transfers, bank pay, bank collect, and split payments
+- Buy in-game money through Razorpay in a standalone Android build
 
-2. Start the app
+## Backend
 
-   ```bash
-   npx expo start
-   ```
+The app uses a Node.js and Express backend with Socket.IO and Razorpay.
 
-In the output, you'll find options to open the app in a
+- Backend URL: https://monopoly-brain-backend.onrender.com/
+- Backend source: https://github.com/devsGear/Monopoly-Brain-Backend
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+The backend is responsible for:
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- Creating Razorpay orders
+- Verifying Razorpay payments on the server
+- Redirecting back into the app after payment success or failure
+- Managing Socket.IO game rooms and live game events
 
-## Get a fresh project
+## Payment flow
 
-When you're ready, run:
+1. The app creates a Razorpay order through the backend.
+2. Razorpay checkout opens in a standalone build.
+3. The user pays.
+4. The backend verifies the payment signature.
+5. The backend redirects the app with a deep link.
+6. The app returns to the running game and updates the balance.
 
-```bash
-npm run reset-project
-```
+## Environment variables
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Frontend:
 
-## Learn more
+- `EXPO_PUBLIC_BACKEND_URL`
+- `EXPO_PUBLIC_RAZORPAY_KEY_ID`
 
-To learn more about developing your project with Expo, look at the following resources:
+Backend:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- `RAZORPAY_KEY_ID`
+- `RAZORPAY_KEY_SECRET`
 
-## Join the community
+## Notes
 
-Join our community of developers creating universal apps.
+- This app is intended for development builds, preview builds, and production APK/AAB builds.
+- It does not target Expo Go for the payment flow.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
